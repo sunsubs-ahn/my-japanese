@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>나의 일본어 첫걸음</title>
+  <meta name="description" content="히라가나·가타카나 짝꿍부터 말하기 표현까지 — 파스텔 톤 일본어 첫걸음 웹앱" />
+  <meta name="theme-color" content="#fbf9f5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="일본어 첫걸음" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" />
+  <style>
+    :root {
+      --bg: #fbf9f5;
+      --surface: #ffffff;
+      --surface-soft: #f5f1ea;
+      --ink: #332d36;
+      --ink-muted: #6e6673;
+      --ink-faint: #9c94a1;
+      --border: #ebe4da;
+
+      /* 파스텔 포인트 */
+      --lavender-bg: #efe8f8;
+      --lavender-ink: #6a528a;
+      --lavender-border: #dccfeb;
+
+      --sage-bg: #e3f1ea;
+      --sage-ink: #3e705b;
+      --sage-border: #c4e0d2;
+
+      --rose-bg: #fbe9e4;
+      --rose-ink: #9e5a49;
+      --rose-border: #f0cfc6;
+
+      --sky-bg: #e5eff9;
+      --sky-ink: #466a8f;
+      --sky-border: #c8dcef;
+
+      --butter-bg: #fbf3db;
+      --butter-ink: #8a6d2b;
+      --butter-border: #efe2b8;
+
+      --shadow: 0 4px 18px rgba(51, 45, 54, 0.06);
+      --radius: 20px;
+      --app-font: "Gaegu", "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+      --kana-font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: var(--app-font) !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .jp, .kana {
+      font-family: var(--kana-font) !important;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    button, input, textarea {
+      font-family: var(--app-font) !important;
+      color: inherit;
+    }
+
+    button { cursor: pointer; }
+
+    .app-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px 14px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    /* ── 헤더 ── */
+    .app-head {
+      text-align: center;
+      padding: 6px 4px 14px;
+    }
+    .app-head h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .app-head p {
+      margin: 4px 0 0;
+      font-size: 17px;
+      color: var(--ink-muted);
+    }
+
+    /* ── 진행률 카드 ── */
+    .progress-card {
+      position: relative;
+      border-radius: 26px;
+      padding: 18px 16px 16px;
+      background: linear-gradient(135deg, var(--lavender-bg) 0%, var(--sage-bg) 55%, var(--butter-bg) 100%);
+      border: 1px solid var(--lavender-border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .progress-card .pc-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 17px;
+      color: var(--ink-muted);
+    }
+    .pc-pill {
+      font-size: 14px;
+      background: rgba(255,255,255,0.72);
+      color: var(--lavender-ink);
+      padding: 2px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .pc-big {
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 2px 0 6px;
+    }
+    .pc-big small {
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+    .pc-bar {
+      height: 10px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.7);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .pc-bar > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--lavender-ink), var(--sage-ink));
+      transition: width .35s ease;
+    }
+    .pc-subgrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .pc-sub {
+      background: rgba(255,255,255,0.72);
+      border-radius: 16px;
+      padding: 9px 9px 9px;
+      min-width: 0;
+    }
+    .pc-sub .t { font-size: 14.5px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pc-sub .n { font-size: 21px; font-weight: 700; line-height: 1.25; }
+    .pc-sub .n small { font-size: 14.5px; font-weight: 400; color: var(--ink-muted); }
+    .pc-sub .b { height: 6px; border-radius: 99px; background: rgba(51,45,54,0.08); overflow: hidden; margin-top: 5px; }
+    .pc-sub .b > i { display: block; height: 100%; width: 0%; border-radius: 99px; transition: width .35s ease; }
+    .pc-sub.s-h .t { color: var(--sage-ink); }
+    .pc-sub.s-h .b > i { background: var(--sage-ink); }
+    .pc-sub.s-k .t { color: var(--sky-ink); }
+    .pc-sub.s-k .b > i { background: var(--sky-ink); }
+    .pc-sub.s-s .t { color: var(--rose-ink); }
+    .pc-sub.s-s .b > i { background: var(--rose-ink); }
+
+    /* ── 탭 ── */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 6px;
+      margin: 14px 0;
+    }
+    .tab {
+      border: none;
+      background: transparent;
+      border-radius: 16px;
+      padding: 11px 2px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      transition: background .15s ease, color .15s ease;
+    }
+    .tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 15px 13px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ── 글자표 ── */
+    .grid-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 0 3px 10px;
+    }
+    .grid-head h2 { margin: 0; font-size: 21px; font-weight: 700; }
+    .grid-head .cnt { font-size: 16px; color: var(--sage-ink); white-space: nowrap; }
+
+    .kana-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 82px;
+      padding: 7px 1px 6px;
+      border-radius: 15px;
+      background: var(--surface-soft);
+      border: 1.5px solid transparent;
+      transition: transform .08s ease, background .15s ease, border-color .15s ease;
+    }
+    .cell:active { transform: scale(0.95); }
+    .cell .pair {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.1;
+      font-size: clamp(20px, 6.9vw, 31px);
+    }
+    .cell .pair span { font-family: var(--kana-font) !important; font-weight: 500; }
+    .cell .pair .h { color: var(--ink); }
+    .cell .pair .k { color: var(--sky-ink); }
+    .cell .ko {
+      margin-top: 3px;
+      font-size: clamp(13px, 4vw, 16.5px);
+      line-height: 1.15;
+      color: var(--ink-muted);
+    }
+    .cell.learned {
+      background: var(--sage-bg);
+      border-color: var(--sage-border);
+    }
+    .cell.learned .k { color: var(--sage-ink); }
+    .cell.learned .ko { color: var(--sage-ink); }
+    .cell .check {
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--sage-ink);
+      color: #fff;
+      font-size: 12px;
+      line-height: 17px;
+      text-align: center;
+      display: none;
+      font-weight: 700;
+    }
+    .cell.learned .check { display: block; }
+    .grid-spacer { min-height: 1px; }
+
+    .grid-note {
+      margin: 12px 4px 0;
+      font-size: 16px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* ── 공통 버튼 ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+      transition: transform .08s ease, opacity .15s ease, background .15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.38; cursor: default; }
+    .btn-lav { background: var(--lavender-ink); color: #fff; }
+    .btn-sage { background: var(--sage-bg); color: var(--sage-ink); }
+    .btn-rose { background: var(--rose-bg); color: var(--rose-ink); }
+    .btn-soft { background: var(--surface-soft); color: var(--ink); }
+    .btn-white { background: var(--surface); color: var(--ink); border: 1.5px solid var(--border); }
+    .btn-learned {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+    .btn-learned.on {
+      background: var(--sage-bg);
+      color: var(--sage-ink);
+      border-color: var(--sage-border);
+    }
+    .btn-sm { padding: 8px 11px; font-size: 16px; border-radius: 13px; }
+
+    /* ── 바텀시트 ── */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(43, 35, 47, 0.38);
+      backdrop-filter: blur(2px);
+    }
+    .overlay.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 93vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 28px 28px 0 0;
+      padding: 14px 16px calc(18px + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 30px rgba(51, 45, 54, 0.18);
+      animation: sheetUp .22s ease;
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(40px); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .sheet-bar .title { font-size: 17px; color: var(--ink-muted); padding-left: 4px; }
+    .sheet-tools { display: flex; align-items: center; gap: 6px; }
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .icon-btn.close { background: var(--rose-bg); color: var(--rose-ink); }
+
+    .detail-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .detail-box {
+      border-radius: 22px;
+      padding: 12px 6px 10px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .detail-box.h { background: var(--lavender-bg); border-color: var(--lavender-border); }
+    .detail-box.k { background: var(--sky-bg); border-color: var(--sky-border); }
+    .detail-box .glyph {
+      font-family: var(--kana-font) !important;
+      font-size: 76px;
+      font-weight: 500;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+    .detail-box .lbl { font-size: 15px; color: var(--ink-muted); margin-top: 2px; }
+    .detail-box.h .lbl { color: var(--lavender-ink); }
+    .detail-box.k .lbl { color: var(--sky-ink); }
+
+    .detail-read {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 12px 4px 4px;
+    }
+    .detail-read .ko { font-size: 38px; font-weight: 700; line-height: 1.1; }
+    .detail-read .romaji { font-size: 24px; color: var(--ink-faint); font-weight: 400; }
+
+    .tip-box {
+      background: var(--butter-bg);
+      border: 1px solid var(--butter-border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .tip-box h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--butter-ink);
+    }
+    .tip-box p { margin: 0; font-size: 19px; line-height: 1.55; }
+
+    .examples { margin-top: 12px; padding: 0 2px; }
+    .examples h3 { margin: 0 0 2px; font-size: 16px; font-weight: 700; color: var(--ink-muted); }
+    .ex-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .ex-row:last-child { border-bottom: none; }
+    .ex-row .jp { font-size: 25px; }
+    .ex-row .ex-ko { font-size: 17px; color: var(--ink-muted); }
+    .ex-row .ex-mean { font-size: 18px; margin-left: auto; color: var(--ink); }
+
+    .detail-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .detail-actions .btn { padding: 15px 10px; font-size: 19px; }
+
+    /* ── 말하기 표현 ── */
+    .speak-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+    .speak-head h2 { margin: 0; font-size: 22px; }
+    .speak-head .cnt { font-size: 16px; color: var(--rose-ink); }
+
+    .empty-card {
+      text-align: center;
+      background: linear-gradient(150deg, var(--rose-bg), var(--lavender-bg) 60%, var(--sky-bg));
+      border: 1px solid var(--rose-border);
+      border-radius: 24px;
+      padding: 30px 18px 26px;
+    }
+    .empty-card .emoji { font-size: 46px; line-height: 1; }
+    .empty-card h3 { margin: 10px 0 6px; font-size: 23px; font-weight: 700; }
+    .empty-card p { margin: 0 auto 18px; max-width: 340px; font-size: 18px; color: var(--ink-muted); line-height: 1.55; }
+
+    .speak-list { display: flex; flex-direction: column; gap: 12px; }
+    .speak-item {
+      border-radius: 22px;
+      padding: 14px 14px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .speak-item.learned { background: var(--sage-bg); border-color: var(--sage-border); }
+    .speak-item .s-jp {
+      font-family: var(--kana-font) !important;
+      font-size: 27px;
+      font-weight: 500;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .speak-item .s-read { font-size: 18px; color: var(--ink-muted); margin-top: 2px; }
+    .speak-item .s-mean { font-size: 21px; font-weight: 700; margin-top: 4px; }
+    .speak-item .s-note {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 15px;
+      background: var(--butter-bg);
+      color: var(--butter-ink);
+      border-radius: 10px;
+      padding: 2px 9px;
+    }
+    .speak-item .s-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 11px;
+    }
+    .speak-item .s-actions .btn { flex: 1 1 auto; }
+
+    /* ── 폼 ── */
+    .form-row { margin-top: 12px; }
+    .form-row label {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .form-row label .req { color: var(--rose-ink); font-size: 14px; margin-left: 3px; }
+    .form-row input, .form-row textarea {
+      width: 100%;
+      font-size: 19px;
+      padding: 11px 12px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      outline: none;
+      line-height: 1.45;
+      resize: vertical;
+    }
+    .form-row input:focus, .form-row textarea:focus {
+      border-color: var(--lavender-border);
+      background: var(--surface);
+    }
+    .form-row input::placeholder, .form-row textarea::placeholder { color: var(--ink-faint); }
+    .form-error { color: var(--rose-ink); font-size: 17px; min-height: 24px; margin-top: 8px; }
+    .form-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 8px; }
+    .form-actions .btn { padding: 15px 10px; font-size: 19px; }
+
+    /* ── 연습 카드 ── */
+    .seg {
+      display: grid;
+      gap: 5px;
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 5px;
+      border: 1px solid var(--border);
+    }
+    .seg.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .seg.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg button {
+      border: none;
+      background: transparent;
+      border-radius: 13px;
+      padding: 10px 3px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .seg button.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(51, 45, 54, 0.08);
+    }
+
+    .practice-opts { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+    .opt-row { display: flex; align-items: center; gap: 8px; }
+    .opt-row .opt-label { font-size: 15px; color: var(--ink-muted); width: 62px; flex: none; }
+    .opt-row .seg { flex: 1; }
+    .opt-row .btn-shuffle { flex: none; }
+
+    .flash-wrap { margin-top: 4px; }
+    .flash-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0 3px 8px;
+      font-size: 17px;
+      color: var(--ink-muted);
+    }
+    .flash-meta .pos { font-size: 20px; font-weight: 700; color: var(--ink); }
+    .flash-card {
+      position: relative;
+      width: 100%;
+      min-height: 330px;
+      border-radius: 26px;
+      border: 1.5px solid var(--lavender-border);
+      background: linear-gradient(160deg, var(--lavender-bg), var(--surface) 55%, var(--sky-bg));
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform .08s ease;
+      user-select: none;
+    }
+    .flash-card:active { transform: scale(0.99); }
+    .flash-card .fc-front-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      right: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+    .flash-card .fc-glyphs {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 14px;
+      line-height: 1.1;
+    }
+    .flash-card .fc-glyphs span { font-family: var(--kana-font) !important; font-weight: 500; }
+    .flash-card .fc-glyphs .big-single { font-size: 118px; color: var(--ink); }
+    .flash-card .fc-glyphs .big-pair { font-size: 84px; }
+    .flash-card .fc-glyphs .h { color: var(--ink); }
+    .flash-card .fc-glyphs .k { color: var(--sky-ink); }
+    .flash-card.back { background: var(--surface); border-color: var(--border); justify-content: flex-start; text-align: left; padding: 14px 14px 12px; }
+    .fc-back-pair { display: flex; justify-content: center; align-items: baseline; gap: 16px; width: 100%; }
+    .fc-back-pair span { font-family: var(--kana-font) !important; font-weight: 500; font-size: 56px; line-height: 1.15; }
+    .fc-back-pair .h { color: var(--lavender-ink); }
+    .fc-back-pair .k { color: var(--sky-ink); }
+    .fc-back-read { text-align: center; width: 100%; margin: 2px 0 6px; }
+    .fc-back-read .ko { font-size: 34px; font-weight: 700; }
+    .fc-back-read .romaji { font-size: 22px; color: var(--ink-faint); margin-left: 8px; }
+    .fc-back .tip-box, .fc-back .examples { width: 100%; }
+    .fc-back .tip-box p { font-size: 18px; }
+    .fc-back .ex-row .jp { font-size: 22px; }
+    .fc-back .listen-one { margin-top: 10px; width: 100%; }
+
+    .flash-nav {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1fr;
+      gap: 8px;
+      margin-top: 11px;
+    }
+    .flash-nav .btn { padding: 14px 4px; font-size: 17px; }
+
+    .deck-empty {
+      text-align: center;
+      padding: 34px 14px;
+      border-radius: 24px;
+      background: var(--sage-bg);
+      border: 1px solid var(--sage-border);
+    }
+    .deck-empty h3 { margin: 0 0 6px; font-size: 22px; color: var(--sage-ink); }
+    .deck-empty p { margin: 0 0 14px; font-size: 17px; color: var(--ink-muted); }
+
+    /* 4지선다 */
+    .quiz-score { display: flex; justify-content: space-between; padding: 0 3px 10px; font-size: 17px; color: var(--ink-muted); }
+    .quiz-q {
+      border-radius: 24px;
+      background: linear-gradient(160deg, var(--lavender-bg), var(--surface) 60%, var(--butter-bg));
+      border: 1.5px solid var(--lavender-border);
+      padding: 18px 12px 16px;
+      text-align: center;
+    }
+    .quiz-q .q-ask { font-size: 17px; color: var(--ink-muted); }
+    .quiz-q .q-glyphs {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 18px;
+      margin: 6px 0 2px;
+    }
+    .quiz-q .q-glyphs span { font-family: var(--kana-font) !important; font-weight: 500; font-size: 82px; line-height: 1.15; }
+    .quiz-q .q-glyphs .h { color: var(--ink); }
+    .quiz-q .q-glyphs .k { color: var(--sky-ink); }
+    .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+    .quiz-opt {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 15px 6px;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+    .quiz-opt.correct { background: var(--sage-bg); border-color: var(--sage-ink); color: var(--sage-ink); }
+    .quiz-opt.wrong { background: var(--rose-bg); border-color: var(--rose-ink); color: var(--rose-ink); }
+    .quiz-opt:disabled { cursor: default; }
+    .quiz-feedback { min-height: 34px; text-align: center; font-size: 20px; font-weight: 700; margin-top: 10px; }
+    .quiz-feedback.ok { color: var(--sage-ink); }
+    .quiz-feedback.ng { color: var(--rose-ink); }
+    .quiz-next { width: 100%; margin-top: 4px; }
+
+    /* ── 토스트 ── */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(26px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      background: rgba(51, 45, 54, 0.92);
+      color: #fff;
+      font-size: 17px;
+      padding: 10px 18px;
+      border-radius: 99px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+      z-index: 100;
+      max-width: 88vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-head">
+      <h1>⛩️ 나의 일본어 첫걸음</h1>
+      <p>히라가나·가타카나 짝꿍부터 말하기 표현까지</p>
+    </header>
+
+    <!-- 진행률 -->
+    <section class="progress-card" aria-label="학습 진행률">
+      <div class="pc-label">
+        <span>오늘까지 외운 것</span>
+        <span class="pc-pill" id="pcPill">짝꿍 0 / 46</span>
+      </div>
+      <div class="pc-big"><span id="pcDone">0</span><small> / <span id="pcTotal">46</span></small></div>
+      <div class="pc-bar"><i id="pcBar"></i></div>
+      <div class="pc-subgrid">
+        <div class="pc-sub s-h">
+          <div class="t">히라가나</div>
+          <div class="n"><span id="pcHira">0</span><small> /46</small></div>
+          <div class="b"><i id="barHira"></i></div>
+        </div>
+        <div class="pc-sub s-k">
+          <div class="t">가타카나</div>
+          <div class="n"><span id="pcKata">0</span><small> /46</small></div>
+          <div class="b"><i id="barKata"></i></div>
+        </div>
+        <div class="pc-sub s-s">
+          <div class="t">말하기 표현</div>
+          <div class="n"><span id="pcSpeak">0</span><small> /<span id="pcSpeakTotal">0</span></small></div>
+          <div class="b"><i id="barSpeak"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 탭 -->
+    <nav class="tabs" role="tablist" aria-label="학습 메뉴">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="chart" id="tabChart">글자표</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="speak" id="tabSpeak">말하기 표현</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="practice" id="tabPractice">연습 카드</button>
+    </nav>
+
+    <!-- ① 글자표 -->
+    <section class="panel active card" id="panelChart" role="tabpanel">
+      <div class="grid-head">
+        <h2>히라가나 · 가타카나 짝꿍 46자</h2>
+        <span class="cnt" id="chartCount">0 / 46 외움</span>
+      </div>
+      <div class="kana-grid" id="kanaGrid"></div>
+      <p class="grid-note">글자를 누르면 짝꿍 글자, 발음, 외우기 팁, 예시 단어를 볼 수 있어요.</p>
+    </section>
+
+    <!-- ② 말하기 표현 -->
+    <section class="panel" id="panelSpeak" role="tabpanel">
+      <div class="speak-head">
+        <h2>말하기 표현</h2>
+        <span class="cnt" id="speakCount">0개</span>
+      </div>
+      <div id="speakBody"></div>
+    </section>
+
+    <!-- ③ 연습 카드 -->
+    <section class="panel card" id="panelPractice" role="tabpanel">
+      <div class="seg cols-2" id="practiceModeSeg" style="margin-bottom:12px;">
+        <button class="active" data-mode="flash">플래시카드</button>
+        <button data-mode="quiz">4지선다 퀴즈</button>
+      </div>
+
+      <!-- 플래시카드 -->
+      <div id="flashSection">
+        <div class="practice-opts">
+          <div class="opt-row">
+            <span class="opt-label">앞면 표시</span>
+            <div class="seg cols-3" id="faceSeg">
+              <button class="active" data-face="both">둘 다</button>
+              <button data-face="hira">히라가나만</button>
+              <button data-face="kata">가타카나만</button>
+            </div>
+          </div>
+          <div class="opt-row">
+            <span class="opt-label">범위</span>
+            <div class="seg cols-2" id="scopeSeg">
+              <button class="active" data-scope="all">전체 46자</button>
+              <button data-scope="unlearned">안 외운 글자만</button>
+            </div>
+            <button class="btn btn-soft btn-sm btn-shuffle" id="shuffleBtn" type="button">🔀 섞기</button>
+          </div>
+        </div>
+        <div class="flash-wrap" id="flashArea"></div>
+      </div>
+
+      <!-- 4지선다 -->
+      <div id="quizSection" style="display:none;">
+        <div class="quiz-score">
+          <span>글자를 보고 한글 발음 맞히기</span>
+          <span id="quizScore">0 / 0</span>
+        </div>
+        <div id="quizArea"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 글자 상세 바텀시트 -->
+  <div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="sheet" id="detailSheet">
+      <div class="sheet-bar">
+        <span class="title">글자 자세히 보기</span>
+        <div class="sheet-tools">
+          <button class="icon-btn" id="detailPrev" type="button" aria-label="이전 글자">‹</button>
+          <button class="icon-btn" id="detailNext" type="button" aria-label="다음 글자">›</button>
+          <button class="icon-btn close" id="detailClose" type="button" aria-label="닫기">✕</button>
+        </div>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- 말하기 표현 추가/수정 시트 -->
+  <div class="overlay" id="formOverlay" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <div class="sheet" id="formSheet">
+      <div class="sheet-bar">
+        <span class="title" id="formTitle">표현 직접 추가</span>
+        <div class="sheet-tools">
+          <button class="icon-btn close" id="formClose" type="button" aria-label="닫기">✕</button>
+        </div>
+      </div>
+      <form id="speakForm" novalidate>
+        <div class="form-row">
+          <label for="spJp">일본어 문장 <span class="req">필수</span></label>
+          <textarea id="spJp" rows="2" placeholder="예: おはようございます" autocomplete="off"></textarea>
+        </div>
+        <div class="form-row">
+          <label for="spRead">한글 발음 <span class="req" style="color:var(--ink-faint)">선택</span></label>
+          <input id="spRead" type="text" placeholder="예: 오하요오 고자이마스" autocomplete="off" />
+        </div>
+        <div class="form-row">
+          <label for="spMeaning">한국어 뜻 <span class="req">필수</span></label>
+          <input id="spMeaning" type="text" placeholder="예: 안녕하세요 (아침 인사)" autocomplete="off" />
+        </div>
+        <div class="form-row">
+          <label for="spNote">상황 / 메모 <span class="req" style="color:var(--ink-faint)">선택</span></label>
+          <input id="spNote" type="text" placeholder="예: 호텔·가게에서 아침에" autocomplete="off" />
+        </div>
+        <div class="form-error" id="formError" role="alert"></div>
+        <div class="form-actions">
+          <button class="btn btn-soft" type="button" id="formCancel">취소</button>
+          <button class="btn btn-lav" type="submit" id="formSubmit">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ─────────────────────────────
+       46자 오십음도 데이터
+       h: 히라가나, k: 가타카나, r: 로마자, ko: 한글 발음
+       tip: 외우기 팁(모양 연상), ex: [일본어, 한글 발음, 뜻] × 2
+    ───────────────────────────── */
+    const KANA = [
+      { h: 'あ', k: 'ア', r: 'a',   ko: '아', tip: '히라가나 あ는 십자(+) 아래로 고리를 그린 모양 — “아!” 하고 입을 딱 벌린 사람이에요. 가타카나 ア는 ‘阿’의 왼쪽을 뚝 잘라 각지게 만든 짝꿍!', ex: [['あめ', '아메', '비'], ['あい', '아이', '사랑']] },
+      { h: 'い', k: 'イ', r: 'i',   ko: '이', tip: '히라가나 い는 두 획이 나란히 서 있어 “이” 하고 손가락 두 개를 세운 모양. 가타카나 イ는 사람 인(人)의 왼쪽 획을 본뜬 뾰족한 짝꿍!', ex: [['いぬ', '이누', '개'], ['いえ', '이에', '집']] },
+      { h: 'う', k: 'ウ', r: 'u',   ko: '우', tip: '히라가나 う는 위에 점 하나, 아래로 굽은 선 — “우” 하는 소리가 톡 떨어지는 모양. 가타카나 ウ는 지붕처럼 위쪽을 덮고 세로로 내려와 조금 더 각져요.', ex: [['うみ', '우미', '바다'], ['うた', '우타', '노래']] },
+      { h: 'え', k: 'エ', r: 'e',   ko: '에', tip: '히라가나 え는 삐딱하게 팔을 벌린 모양 — “에” 하고 엉거주춤 서 있어요. 가타카나 エ는 공사장 공(工)처럼 반듯한 뼈대!', ex: [['えき', '에키', '역'], ['えいご', '에이고', '영어']] },
+      { h: 'お', k: 'オ', r: 'o',   ko: '오', tip: '히라가나 お는 あ에 점 하나가 더해져 “오!” 하고 놀란 모양. 가타카나 オ는 가로획과 세로획이 반듯하게 걸친 짝꿍.', ex: [['おかね', '오카네', '돈'], ['おちゃ', '오차', '녹차']] },
+
+      { h: 'か', k: 'カ', r: 'ka',  ko: '카', tip: '히라가나 か는 칼을 휘두르는 팔 — “카!” 하고 베어요. 가타카나 カ는 힘 력(力)과 닮아서 힘껏 칼을 내리치는 모양!', ex: [['かさ', '카사', '우산'], ['かお', '카오', '얼굴']] },
+      { h: 'き', k: 'キ', r: 'ki',  ko: '키', tip: '히라가나 き는 두 가로선을 세로선이 꿰뚫어요 — “키” 큰 나무 기둥 같아요. 가타카나 キ는 가로 두 줄에 세로 한 줄, 키 큰 모습!', ex: [['きのう', '키노우', '어제'], ['きく', '키쿠', '듣다']] },
+      { h: 'く', k: 'ク', r: 'ku',  ko: '쿠', tip: '히라가나 く는 부리를 오므린 “<” 모양 — “쿠!” 하고 입을 꺾어요. 가타카나 ク는 久(오랠 구)에서 와서 모서리가 각져요.', ex: [['くつ', '쿠츠', '신발'], ['くち', '쿠치', '입']] },
+      { h: 'け', k: 'ケ', r: 'ke',  ko: '케', tip: '히라가나 け는 세로획 옆에 작은 획이 붙어 “케” 하고 기대 서 있는 사람. 가타카나 ケ는 사람 介에서 나온 각진 짝꿍!', ex: [['けさ', '케사', '오늘 아침'], ['けいたい', '케이타이', '휴대폰']] },
+      { h: 'こ', k: 'コ', r: 'ko',  ko: '코', tip: '히라가나 こ는 짧은 선 두 개, 나란히 그어 “코” 옆구리? 가타카나 コ는 ㄱ과 ㄴ을 마주 붙인 각진 모양!', ex: [['こえ', '코에', '목소리'], ['ここ', '코코', '여기']] },
+
+      { h: 'さ', k: 'サ', r: 'sa',  ko: '사', tip: '히라가나 さ는 십자에 꼬리 한 획 — “사” 하고 미끄러져요. 가타카나 サ는 가로선 위에 두 세로획, 꼬리가 없어 반듯해요.', ex: [['さかな', '사카나', '생선'], ['さくら', '사쿠라', '벚꽃']] },
+      { h: 'し', k: 'シ', r: 'shi', ko: '시', tip: '히라가나 し는 위로 올라가는 미소 곡선 — “시” 하고 웃는 입꼬리. 가타카나 シ는 점 세 개를 비스듬히 찍어 쏙 올라가요.', ex: [['しごと', '시고토', '일'], ['しろ', '시로', '흰색']] },
+      { h: 'す', k: 'ス', r: 'su',  ko: '스', tip: '히라가나 す는 세로줄에 동그란 고리 — “스” 하고 실을 꿰는 바늘. 가타카나 ス는 가로획 뒤로 다리 하나, 슬쩍 미끄러지는 모양.', ex: [['すし', '스시', '초밥'], ['すき', '스키', '좋아함']] },
+      { h: 'せ', k: 'セ', r: 'se',  ko: '세', tip: '히라가나 せ는 가로선에 세로 두 개 — “세” 번 만든 모양. 가타카나 セ는 세로획과 가로획 하나, 조금 더 넓적해요.', ex: [['せんせい', '센세이', '선생님'], ['せかい', '세카이', '세계']] },
+      { h: 'そ', k: 'ソ', r: 'so',  ko: '소', tip: '히라가나 そ는 지그재그 한 획 — “소” 하고 실밥이 풀려요. 가타카나 ソ는 점 두 개에서 사선으로 쏙 내려가요.', ex: [['そら', '소라', '하늘'], ['そと', '소토', '밖']] },
+
+      { h: 'た', k: 'タ', r: 'ta',  ko: '타', tip: '히라가나 た는 십자 옆에 작은 ‘こ’ — “타!” 하고 북을 쳤어요. 가타카나 タ는 夕(저녁 석)과 닮아 해 질 녘 각진 모양!', ex: [['たまご', '타마고', '달걀'], ['たべる', '타베루', '먹다']] },
+      { h: 'ち', k: 'チ', r: 'chi', ko: '치', tip: '히라가나 ち는 십자에 휘어진 꼬리 — “치” 하고 매달려요. 가타카나 チ는 千(일천 천)과 닮아 숫자 천처럼 생겼어요!', ex: [['ちいさい', '치이사이', '작다'], ['ちかてつ', '치카테츠', '지하철']] },
+      { h: 'つ', k: 'ツ', r: 'tsu', ko: '쓰', tip: '히라가나 つ는 둥근 초승달 — “쓰” 하고 미끄러지는 파도. 가타카나 ツ는 점 두 개에 사선, 쓰윽 그어요.', ex: [['つくえ', '츠쿠에', '책상'], ['つめ', '츠메', '손톱']] },
+      { h: 'て', k: 'テ', r: 'te',  ko: '테', tip: '히라가나 て는 한 획으로 굽은 팔 — “테” 하고 테이블을 내밀어요. 가타카나 テ는 가로 두 줄에 세로, 테이블 다리 모양.', ex: [['て', '테', '손'], ['テレビ', '테레비', '텔레비전']] },
+      { h: 'と', k: 'ト', r: 'to',  ko: '토', tip: '히라가나 と는 세로획 옆에 작은 점 — “토” 하고 문 열쇠 구멍. 가타카나 ト는 세로획 옆에 짧은 사선, 똑 닮았어요.', ex: [['とり', '토리', '새'], ['ともだち', '토모다치', '친구']] },
+
+      { h: 'な', k: 'ナ', r: 'na',  ko: '나', tip: '히라가나 な는 십자에 작은 고리 — “나” 하고 매듭을 지어요. 가타카나 ナ는 십자에 짧은 삐침, 훨씬 간단해요.', ex: [['なつ', '나츠', '여름'], ['なまえ', '나마에', '이름']] },
+      { h: 'に', k: 'ニ', r: 'ni',  ko: '니', tip: '히라가나 に는 세로획 옆에 두 가로선 — “니” 하고 두 줄을 그어요. 가타카나 ニ는 두 가로선만, 숫자 二(둘 이)와 똑같아요!', ex: [['にく', '니쿠', '고기'], ['にほん', '니혼', '일본']] },
+      { h: 'ぬ', k: 'ヌ', r: 'nu',  ko: '누', tip: '히라가나 ぬ는 め에 꼬리를 단 모양 — “누” 하고 국수를 뽑아요. 가타카나 ヌ는 奴에서 온 모양, 가로획에 사선 하나.', ex: [['ぬの', '누노', '천'], ['ぬるい', '누루이', '미지근하다']] },
+      { h: 'ね', k: 'ネ', r: 'ne',  ko: '네', tip: '히라가나 ね는 ぬ와 비슷하지만 끝이 올라가요 — “네” 하고 고개를 끄덕. 가타카나 ネ는 시(示)에서 온 모양, 점 하나가 톡.', ex: [['ねこ', '네코', '고양이'], ['ねる', '네루', '자다']] },
+      { h: 'の', k: 'ノ', r: 'no',  ko: '노', tip: '히라가나 の는 한 붓 나선 — “노” 하고 소용돌이를 그려요. 가타카나 ノ는 사선 하나, 소용돌이를 쏙 뺀 모양!', ex: [['のみもの', '노미모노', '음료'], ['のり', '노리', '김']] },
+
+      { h: 'は', k: 'ハ', r: 'ha',  ko: '하', tip: '히라가나 は는 왼쪽 세로획에 오른쪽 고리 — “하” 하고 웃어요. 가타카나 ハ는 여덟 팔(八)처럼 양옆으로 벌어진 모양!', ex: [['はな', '하나', '꽃'], ['はし', '하시', '젓가락']] },
+      { h: 'ひ', k: 'ヒ', r: 'hi',  ko: '히', tip: '히라가나 ひ는 활처럼 굽은 한 획 — “히” 하고 웃는 눈. 가타카나 ヒ는 ㄴ을 뒤집은 각진 모양, 조금 더 반듯해요.', ex: [['ひと', '히토', '사람'], ['ひる', '히루', '낮']] },
+      { h: 'ふ', k: 'フ', r: 'fu',  ko: '후', tip: '히라가나 ふ는 위가 뾰족하고 아래가 부푼 모양 — “후” 하고 풍선을 불어요. 가타카나 フ는 不에서 온 한 획으로 뚝 그은 짝꿍.', ex: [['ふゆ', '후유', '겨울'], ['ふね', '후네', '배']] },
+      { h: 'へ', k: 'ヘ', r: 'he',  ko: '헤', tip: '히라가나 へ는 지붕 한 장 — “헤” 하고 지붕을 올려요. 가타카나 ヘ는 모양이 거의 똑같아요! 모양이 같은 유일한 짝꿍이에요.', ex: [['へや', '헤야', '방'], ['へた', '헤타', '서투름']] },
+      { h: 'ほ', k: 'ホ', r: 'ho',  ko: '호', tip: '히라가나 ほ는 は에 세로선 하나 더 — “호” 하고 웃는 눈. 가타카나 ホ는 나무 木처럼 세로와 양옆 점, 호수 위 나무 같아요.', ex: [['ほん', '혼', '책'], ['ほし', '호시', '별']] },
+
+      { h: 'ま', k: 'マ', r: 'ma',  ko: '마', tip: '히라가나 ま는 가로 두 줄에 꼬리 — “마” 하고 매듭을 지어요. 가타카나 マ는 가로획 뒤로 사선 하나, 휙 꺾여요.', ex: [['まど', '마도', '창문'], ['まち', '마치', '마을']] },
+      { h: 'み', k: 'ミ', r: 'mi',  ko: '미', tip: '히라가나 み는 세로에 굽은 획 — “미” 하고 미소 지어요. 가타카나 ミ는 사선 세 개, 미소 눈썹 삼 형제!', ex: [['みず', '미즈', '물'], ['みみ', '미미', '귀']] },
+      { h: 'む', k: 'ム', r: 'mu',  ko: '무', tip: '히라가나 む는 세로획에 고리와 점 — “무” 하고 벌레가 꼼지락. 가타카나 ム는 세모난 모양, “무” 하고 지붕처럼.', ex: [['むし', '무시', '벌레'], ['むら', '무라', '마을']] },
+      { h: 'め', k: 'メ', r: 'me',  ko: '메', tip: '히라가나 め는 ぬ의 꼬리를 뺀 모양 — “메” 하고 눈(目)처럼 동그랗게. 가타카나 メ는 사선 두 개가 엇갈린 X, 메!', ex: [['め', '메', '눈'], ['めがね', '메가네', '안경']] },
+      { h: 'も', k: 'モ', r: 'mo',  ko: '모', tip: '히라가나 も는 ま의 동생 — 세로획에 가로 두 줄, “모” 하고 모자 쓴 모양. 가타카나 モ는 가로 두 줄에 세로, 훨씬 반듯해요.', ex: [['もの', '모노', '물건'], ['もり', '모리', '숲']] },
+
+      { h: 'や', k: 'ヤ', r: 'ya',  ko: '야', tip: '히라가나 や는 한 획에 두 갈래 — “야!” 하고 손을 흔들어요. 가타카나 ヤ는 삐침 하나에 세로획, 야구 방망이 모양!', ex: [['やま', '야마', '산'], ['やさい', '야사이', '채소']] },
+      { h: 'ゆ', k: 'ユ', r: 'yu',  ko: '유', tip: '히라가나 ゆ는 둥근 알처럼 생긴 한 획 — “유” 하고 웃어요. 가타카나 ユ는 ㄷ을 뒤집은 모양, 유턴 표시처럼 생겼어요!', ex: [['ゆき', '유키', '눈'], ['ゆめ', '유메', '꿈']] },
+      { h: 'よ', k: 'ヨ', r: 'yo',  ko: '요', tip: '히라가나 よ는 가로획에 작은 꼬리 — “요” 하고 손을 들어요. 가타카나 ヨ는 가로 세 줄에 세로 한 줄, 반듯한 빗살 모양!', ex: [['よる', '요루', '밤'], ['よむ', '요무', '읽다']] },
+
+      { h: 'ら', k: 'ラ', r: 'ra',  ko: '라', tip: '히라가나 ら는 숫자 5처럼 생긴 한 획 — “라” 하고 휘어져요. 가타카나 ラ는 위에 짧은 가로획, 아래로 굽은 지붕!', ex: [['ラーメン', '라멘', '라멘'], ['らいねん', '라이넨', '내년']] },
+      { h: 'り', k: 'リ', r: 'ri',  ko: '리', tip: '히라가나 り는 두 개의 세로획 — “리” 하고 두 기둥을 세워요. 가타카나 リ는 세로획이 더 짧고 각져요, 두 기둥은 같아요.', ex: [['りんご', '링고', '사과'], ['りょうり', '료리', '요리']] },
+      { h: 'る', k: 'ル', r: 'ru',  ko: '루', tip: '히라가나 る는 ろ에 동그란 고리를 하나 더 — “루” 하고 루프(고리)를 그려요. 가타카나 ル는 두 다리로 선 사람, 고리가 없어요!', ex: [['ルール', '루루', '규칙'], ['るす', '루스', '빈집']] },
+      { h: 'れ', k: 'レ', r: 're',  ko: '레', tip: '히라가나 れ는 ね와 비슷하지만 오른쪽으로 휙 꺾여요 — “레” 하고 손을 내밀어요. 가타카나 レ는 ㄴ을 뒤집은 한 획, 땅에 닿아요.', ex: [['れい', '레이', '예(0)'], ['れきし', '레키시', '역사']] },
+      { h: 'ろ', k: 'ロ', r: 'ro',  ko: '로', tip: '히라가나 ろ는 る에서 고리를 뺀 모양 — “로” 하고 비어 있어요. 가타카나 ロ는 네모난 상자 하나, 로봇 입처럼 반듯!', ex: [['ろく', '로쿠', '여섯'], ['ロボット', '로봇', '로봇']] },
+
+      { h: 'わ', k: 'ワ', r: 'wa',  ko: '와', tip: '히라가나 わ는 ね·れ의 동생, 둥근 고리가 있어요 — “와!” 하고 놀란 입. 가타카나 ワ는 지붕 하나를 덮은 모양, “와!” 하고 넓어요.', ex: [['わたし', '와타시', '나'], ['わに', '와니', '악어']] },
+      { h: 'を', k: 'ヲ', r: 'o',   ko: '오', tip: '히라가나 を는 お와 비슷하지만 다리가 꺾여요 — 조사 “오”로만 쓰여요. 가타카나 ヲ는 ㄱ과 ㄴ을 겹친 모양, 으뜸 오(乎)에서 왔어요.', ex: [['ほんを よむ', '혼오 요무', '책을 읽다'], ['みずを のむ', '미즈오 노무', '물을 마시다']] },
+      { h: 'ん', k: 'ン', r: 'n',   ko: '응', tip: '히라가나 ん은 한 획으로 굽은 콧소리 — “응” 하고 끄덕여요. 가타카나 ン은 점 두 개에 사선, “응” 하고 콧등을 슬쩍!', ex: [['ぱん', '팡', '빵'], ['みかん', '미칸', '귤']] }
+    ];
+
+    // 5열 오십음도 배치 (빈칸은 null)
+    const GRID_ROWS = [
+      [0, 1, 2, 3, 4],
+      [5, 6, 7, 8, 9],
+      [10, 11, 12, 13, 14],
+      [15, 16, 17, 18, 19],
+      [20, 21, 22, 23, 24],
+      [25, 26, 27, 28, 29],
+      [30, 31, 32, 33, 34],
+      [35, null, 36, null, 37],
+      [38, 39, 40, 41, 42],
+      [43, null, null, null, 44],
+      [45, null, null, null, null]
+    ];
+
+    const TOTAL_KANA = 46;
+    const STORE_KEY = 'jp-firststep-v1';
+
+    /* ── 상태 ── */
+    let state = { learned: [], speaking: [] };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (Array.isArray(p.learned)) {
+          state.learned = [...new Set(p.learned.filter(i => Number.isInteger(i) && i >= 0 && i < TOTAL_KANA))];
+        }
+        if (Array.isArray(p.speaking)) {
+          state.speaking = p.speaking
+            .filter(s => s && typeof s.jp === 'string')
+            .map(s => ({
+              id: s.id || ('sp-' + Math.random().toString(36).slice(2, 9)),
+              jp: s.jp,
+              read: s.read || '',
+              meaning: s.meaning || '',
+              note: s.note || '',
+              learned: !!s.learned
+            }));
+        }
+      } catch (e) { /* 손상된 저장값은 무시하고 빈 상태로 시작 */ }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function isLearned(i) { return state.learned.includes(i); }
+
+    /* ── 유틸 ── */
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+        toast('이 기기에서는 발음 듣기를 지원하지 않아요.');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ja-JP';
+        u.rate = 0.85;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const ja = voices.find(v => (v.lang || '').toLowerCase().startsWith('ja'));
+        if (ja) u.voice = ja;
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        toast('이 기기에서는 발음 듣기를 지원하지 않아요.');
+      }
+    }
+
+    /* ── 진행률 ── */
+    function renderProgress() {
+      const pairCount = state.learned.length;
+      const sp = state.speaking;
+      const spLearned = sp.filter(s => s.learned).length;
+      const total = TOTAL_KANA + sp.length;
+      const done = pairCount + spLearned;
+
+      document.getElementById('pcDone').textContent = done;
+      document.getElementById('pcTotal').textContent = total;
+      document.getElementById('pcBar').style.width = (total ? (done / total) * 100 : 0) + '%';
+      document.getElementById('pcPill').textContent = '짝꿍 ' + pairCount + ' / ' + TOTAL_KANA;
+
+      document.getElementById('pcHira').textContent = pairCount;
+      document.getElementById('pcKata').textContent = pairCount;
+      document.getElementById('barHira').style.width = (pairCount / TOTAL_KANA) * 100 + '%';
+      document.getElementById('barKata').style.width = (pairCount / TOTAL_KANA) * 100 + '%';
+
+      document.getElementById('pcSpeak').textContent = spLearned;
+      document.getElementById('pcSpeakTotal').textContent = sp.length;
+      document.getElementById('barSpeak').style.width = (sp.length ? (spLearned / sp.length) * 100 : 0) + '%';
+
+      document.getElementById('chartCount').textContent = pairCount + ' / ' + TOTAL_KANA + ' 외움';
+      document.getElementById('speakCount').textContent = sp.length + '개';
+    }
+
+    /* ── 글자표 ── */
+    function renderGrid() {
+      const grid = document.getElementById('kanaGrid');
+      let html = '';
+      GRID_ROWS.forEach(row => {
+        row.forEach(idx => {
+          if (idx === null) {
+            html += '<div class="grid-spacer" aria-hidden="true"></div>';
+            return;
+          }
+          const k = KANA[idx];
+          const on = isLearned(idx);
+          html += `<button type="button" class="cell${on ? ' learned' : ''}" data-idx="${idx}" aria-label="${k.h} ${k.k} ${k.ko}${on ? ' 외움' : ''}">
+            <span class="check" aria-hidden="true">✓</span>
+            <span class="pair"><span class="h">${k.h}</span><span class="k">${k.k}</span></span>
+            <span class="ko">${k.ko}</span>
+          </button>`;
+        });
+      });
+      grid.innerHTML = html;
+    }
+
+    /* ── 글자 상세 바텀시트 ── */
+    let detailIdx = null;
+
+    function fillDetail() {
+      if (detailIdx === null) return;
+      const i = detailIdx;
+      const k = KANA[i];
+      const on = isLearned(i);
+      document.getElementById('detailTitle').textContent = `글자 ${i + 1} / ${TOTAL_KANA}`;
+      document.getElementById('detailBody').innerHTML = `
+        <div class="detail-pair">
+          <div class="detail-box h">
+            <div class="glyph">${k.h}</div>
+            <div class="lbl">히라가나</div>
+          </div>
+          <div class="detail-box k">
+            <div class="glyph">${k.k}</div>
+            <div class="lbl">가타카나</div>
+          </div>
+        </div>
+        <div class="detail-read">
+          <span class="ko">${k.ko}</span>
+          <span class="romaji">${k.r}</span>
+        </div>
+        <div class="tip-box">
+          <h3>이렇게 외워 보세요</h3>
+          <p>${esc(k.tip)}</p>
+        </div>
+        <div class="examples">
+          <h3>예시 단어</h3>
+          ${k.ex.map(e => `<div class="ex-row"><span class="jp">${esc(e[0])}</span><span class="ex-ko">${esc(e[1])}</span><span class="ex-mean">${esc(e[2])}</span></div>`).join('')}
+        </div>
+        <div class="detail-actions">
+          <button type="button" class="btn btn-soft" data-action="detail-listen">▷ 발음 듣기</button>
+          <button type="button" class="btn btn-learned${on ? ' on' : ''}" data-action="detail-learned">${on ? '✓ 외웠어요' : '✓ 외웠어요'}</button>
+        </div>
+      `;
+    }
+
+    function openDetail(i) {
+      detailIdx = i;
+      fillDetail();
+      const ov = document.getElementById('detailOverlay');
+      ov.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('detailSheet').scrollTop = 0;
+    }
+
+    function closeDetail() {
+      document.getElementById('detailOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+      if (!document.getElementById('formOverlay').classList.contains('open')) {
+        // nothing
+      }
+      detailIdx = null;
+    }
+
+    function stepDetail(delta) {
+      if (detailIdx === null) return;
+      detailIdx = (detailIdx + delta + TOTAL_KANA) % TOTAL_KANA;
+      fillDetail();
+      document.getElementById('detailSheet').scrollTop = 0;
+    }
+
+    /* ── 외움 토글 ── */
+    function toggleLearned(i) {
+      if (isLearned(i)) {
+        state.learned = state.learned.filter(x => x !== i);
+      } else {
+        state.learned = [...state.learned, i];
+      }
+      saveState();
+      renderProgress();
+      renderGrid();
+      if (detailIdx !== null) fillDetail();
+      renderFlash();
+    }
+
+    /* ── 말하기 표현 ── */
+    let editingId = null;
+
+    function renderSpeaking() {
+      const body = document.getElementById('speakBody');
+      const list = state.speaking;
+      if (list.length === 0) {
+        body.innerHTML = `
+          <div class="empty-card">
+            <div class="emoji">💬</div>
+            <h3>아직 등록한 말하기 표현이 없어요</h3>
+            <p>나중에 배우고 싶은 일본어 표현을 직접 적어 두면<br />발음 듣기와 ‘외웠어요’로 차근차근 외울 수 있어요.</p>
+            <button type="button" class="btn btn-lav" data-action="sp-add">＋ 표현 직접 추가</button>
+          </div>`;
+        return;
+      }
+      body.innerHTML = `<div class="speak-list">${list.map(s => `
+        <div class="speak-item${s.learned ? ' learned' : ''}" data-id="${esc(s.id)}">
+          <div class="s-jp jp">${esc(s.jp)}</div>
+          ${s.read ? `<div class="s-read">${esc(s.read)}</div>` : ''}
+          <div class="s-mean">${esc(s.meaning)}</div>
+          ${s.note ? `<span class="s-note">${esc(s.note)}</span>` : ''}
+          <div class="s-actions">
+            <button type="button" class="btn btn-soft btn-sm" data-action="sp-listen">▷ 발음 듣기</button>
+            <button type="button" class="btn btn-learned btn-sm${s.learned ? ' on' : ''}" data-action="sp-learned">${s.learned ? '✓ 외웠어요' : '✓ 외웠어요'}</button>
+            <button type="button" class="btn btn-white btn-sm" data-action="sp-edit">수정</button>
+            <button type="button" class="btn btn-rose btn-sm" data-action="sp-del">삭제</button>
+          </div>
+        </div>`).join('')}</div>
+        <div style="text-align:center; margin-top:14px;">
+          <button type="button" class="btn btn-lav" data-action="sp-add" style="width:100%;">＋ 표현 직접 추가</button>
+        </div>`;
+    }
+
+    function openForm(id) {
+      editingId = id || null;
+      const jp = document.getElementById('spJp');
+      const read = document.getElementById('spRead');
+      const meaning = document.getElementById('spMeaning');
+      const note = document.getElementById('spNote');
+      document.getElementById('formError').textContent = '';
+      if (editingId) {
+        const s = state.speaking.find(x => x.id === editingId);
+        if (!s) { editingId = null; return; }
+        document.getElementById('formTitle').textContent = '표현 수정';
+        jp.value = s.jp; read.value = s.read; meaning.value = s.meaning; note.value = s.note;
+      } else {
+        document.getElementById('formTitle').textContent = '표현 직접 추가';
+        jp.value = ''; read.value = ''; meaning.value = ''; note.value = '';
+      }
+      document.getElementById('formOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => jp.focus(), 60);
+    }
+
+    function closeForm() {
+      document.getElementById('formOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+      editingId = null;
+    }
+
+    function submitForm(e) {
+      e.preventDefault();
+      const jp = document.getElementById('spJp').value.trim();
+      const read = document.getElementById('spRead').value.trim();
+      const meaning = document.getElementById('spMeaning').value.trim();
+      const note = document.getElementById('spNote').value.trim();
+      const err = document.getElementById('formError');
+      if (!jp) { err.textContent = '일본어 문장을 입력해 주세요.'; document.getElementById('spJp').focus(); return; }
+      if (!meaning) { err.textContent = '한국어 뜻을 입력해 주세요.'; document.getElementById('spMeaning').focus(); return; }
+      err.textContent = '';
+      if (editingId) {
+        const s = state.speaking.find(x => x.id === editingId);
+        if (s) { s.jp = jp; s.read = read; s.meaning = meaning; s.note = note; }
+        toast('표현을 수정했어요.');
+      } else {
+        state.speaking.push({
+          id: 'sp-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+          jp, read, meaning, note, learned: false
+        });
+        toast('말하기 표현을 추가했어요.');
+      }
+      saveState();
+      closeForm();
+      renderProgress();
+      renderSpeaking();
+    }
+
+    function handleSpeakAction(e) {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const itemEl = btn.closest('.speak-item');
+      const id = itemEl ? itemEl.dataset.id : null;
+      const item = id ? state.speaking.find(x => x.id === id) : null;
+
+      if (action === 'sp-add') { openForm(null); return; }
+      if (!item) return;
+      if (action === 'sp-listen') { speak(item.jp); return; }
+      if (action === 'sp-learned') {
+        item.learned = !item.learned;
+        saveState();
+        renderProgress();
+        renderSpeaking();
+        return;
+      }
+      if (action === 'sp-edit') { openForm(id); return; }
+      if (action === 'sp-del') {
+        if (window.confirm('이 말하기 표현을 삭제할까요?\n\n' + item.jp)) {
+          state.speaking = state.speaking.filter(x => x.id !== id);
+          saveState();
+          renderProgress();
+          renderSpeaking();
+          toast('표현을 삭제했어요.');
+        }
+      }
+    }
+
+    /* ── 연습: 플래시카드 ── */
+    let practiceMode = 'flash';
+    let faceMode = 'both';       // both | hira | kata
+    let scope = 'all';           // all | unlearned
+    let shuffled = false;
+    let deck = [];
+    let deckPos = 0;
+    let flipped = false;
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildDeck(resetPos) {
+      let base = KANA.map((_, i) => i);
+      if (scope === 'unlearned') base = base.filter(i => !isLearned(i));
+      if (shuffled) base = shuffleArr(base);
+      deck = base;
+      if (resetPos) deckPos = 0;
+      if (deckPos > deck.length - 1) deckPos = 0;
+      if (deckPos < 0) deckPos = 0;
+      flipped = false;
+      renderFlash();
+    }
+
+    function renderFlash() {
+      const area = document.getElementById('flashArea');
+      if (!area) return;
+      if (deck.length === 0) {
+        area.innerHTML = `
+          <div class="deck-empty">
+            <h3>🎉 안 외운 글자가 없어요!</h3>
+            <p>46자를 모두 외웠어요. 전체 글자로 한 번 더 복습해 볼까요?</p>
+            <button type="button" class="btn btn-sage" id="scopeAllQuick">전체 46자로 연습하기</button>
+          </div>`;
+        const q = document.getElementById('scopeAllQuick');
+        if (q) q.addEventListener('click', () => setScope('all'));
+        return;
+      }
+      const idx = deck[deckPos];
+      const k = KANA[idx];
+      const on = isLearned(idx);
+
+      let frontGlyphs = '';
+      if (faceMode === 'hira') frontGlyphs = `<span class="big-single h">${k.h}</span>`;
+      else if (faceMode === 'kata') frontGlyphs = `<span class="big-single k">${k.k}</span>`;
+      else frontGlyphs = `<span class="big-pair h">${k.h}</span><span class="big-pair k">${k.k}</span>`;
+
+      let cardHtml;
+      if (!flipped) {
+        cardHtml = `
+          <div class="flash-card" id="flashCard" role="button" tabindex="0" aria-label="눌러서 답 확인하기">
+            <div class="fc-glyphs">${frontGlyphs}</div>
+            <div class="fc-front-hint">눌러서 답 확인하기</div>
+          </div>`;
+      } else {
+        cardHtml = `
+          <div class="flash-card back" id="flashCard" role="button" tabindex="0" aria-label="눌러서 앞면 보기">
+            <div class="fc-back-pair"><span class="h">${k.h}</span><span class="k">${k.k}</span></div>
+            <div class="fc-back-read"><span class="ko">${k.ko}</span><span class="romaji">${k.r}</span></div>
+            <div class="tip-box">
+              <h3>이렇게 외워 보세요</h3>
+              <p>${esc(k.tip)}</p>
+            </div>
+            <div class="examples">
+              <h3>예시 단어</h3>
+              ${k.ex.map(e => `<div class="ex-row"><span class="jp">${esc(e[0])}</span><span class="ex-ko">${esc(e[1])}</span><span class="ex-mean">${esc(e[2])}</span></div>`).join('')}
+            </div>
+            <button type="button" class="btn btn-soft listen-one" data-action="flash-listen">▷ 발음 듣기</button>
+          </div>`;
+      }
+
+      area.innerHTML = `
+        <div class="flash-meta">
+          <span>${shuffled ? '🔀 섞은 순서' : '오십음도 순서'}</span>
+          <span class="pos">${deckPos + 1} / ${deck.length}</span>
+        </div>
+        ${cardHtml}
+        <div class="flash-nav">
+          <button type="button" class="btn btn-white" id="flashPrev" ${deckPos === 0 ? 'disabled' : ''}>‹ 이전</button>
+          <button type="button" class="btn btn-learned${on ? ' on' : ''}" id="flashLearned">✓ 외웠어요</button>
+          <button type="button" class="btn btn-white" id="flashNext" ${deckPos >= deck.length - 1 ? 'disabled' : ''}>다음 ›</button>
+        </div>
+      `;
+
+      const card = document.getElementById('flashCard');
+      const flip = () => { flipped = !flipped; renderFlash(); };
+      card.addEventListener('click', (ev) => {
+        if (ev.target.closest('[data-action="flash-listen"]')) return;
+        flip();
+      });
+      card.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); flip(); }
+      });
+      const listenBtn = area.querySelector('[data-action="flash-listen"]');
+      if (listenBtn) listenBtn.addEventListener('click', (ev) => { ev.stopPropagation(); speak(k.h + ' ' + k.k); });
+
+      document.getElementById('flashPrev').addEventListener('click', () => {
+        if (deckPos > 0) { deckPos--; flipped = false; renderFlash(); }
+      });
+      document.getElementById('flashNext').addEventListener('click', () => {
+        if (deckPos < deck.length - 1) { deckPos++; flipped = false; renderFlash(); }
+      });
+      document.getElementById('flashLearned').addEventListener('click', () => {
+        toggleLearned(idx);
+      });
+    }
+
+    function setScope(newScope) {
+      scope = newScope;
+      document.querySelectorAll('#scopeSeg button').forEach(b => b.classList.toggle('active', b.dataset.scope === scope));
+      buildDeck(true);
+    }
+
+    /* ── 연습: 4지선다 퀴즈 ── */
+    let quiz = { idx: null, options: [], answered: null, correct: 0, tried: 0 };
+
+    function newQuiz(keepScore) {
+      if (!keepScore) { quiz.correct = 0; quiz.tried = 0; }
+      quiz.idx = Math.floor(Math.random() * TOTAL_KANA);
+      quiz.answered = null;
+      const correctKo = KANA[quiz.idx].ko;
+      const pool = [...new Set(KANA.map(k => k.ko).filter(ko => ko !== correctKo))];
+      const wrong = shuffleArr(pool).slice(0, 3);
+      quiz.options = shuffleArr([correctKo, ...wrong]);
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const area = document.getElementById('quizArea');
+      if (!area) return;
+      document.getElementById('quizScore').textContent = quiz.correct + ' / ' + quiz.tried;
+      if (quiz.idx === null) { newQuiz(false); return; }
+      const k = KANA[quiz.idx];
+      const answered = quiz.answered !== null;
+      const optsHtml = quiz.options.map((ko, n) => {
+        let cls = 'quiz-opt';
+        if (answered) {
+          if (ko === k.ko) cls += ' correct';
+          else if (ko === quiz.answered) cls += ' wrong';
+        }
+        return `<button type="button" class="${cls}" data-opt="${n}" ${answered ? 'disabled' : ''}>${ko}</button>`;
+      }).join('');
+
+      let fb = '';
+      if (answered) {
+        const ok = quiz.answered === k.ko;
+        fb = ok
+          ? `정답이에요! ${k.h} ${k.k} = ${k.ko} (${k.r})`
+          : `아쉬워요 — ${k.h} ${k.k}는 “${k.ko}” (${k.r})`;
+      }
+
+      area.innerHTML = `
+        <div class="quiz-q">
+          <div class="q-ask">이 글자의 한글 발음은?</div>
+          <div class="q-glyphs"><span class="h">${k.h}</span><span class="k">${k.k}</span></div>
+        </div>
+        <div class="quiz-opts">${optsHtml}</div>
+        <div class="quiz-feedback ${answered ? (quiz.answered === k.ko ? 'ok' : 'ng') : ''}">${answered ? fb : ''}</div>
+        ${answered ? '<button type="button" class="btn btn-lav quiz-next" id="quizNextBtn">다음 문제 →</button>' : ''}
+      `;
+
+      area.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (quiz.answered !== null) return;
+          const choice = quiz.options[Number(btn.dataset.opt)];
+          quiz.answered = choice;
+          quiz.tried++;
+          if (choice === k.ko) quiz.correct++;
+          renderQuiz();
+        });
+      });
+      const nextBtn = document.getElementById('quizNextBtn');
+      if (nextBtn) nextBtn.addEventListener('click', () => newQuiz(true));
+    }
+
+    function setPracticeMode(mode) {
+      practiceMode = mode;
+      document.querySelectorAll('#practiceModeSeg button').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      document.getElementById('flashSection').style.display = mode === 'flash' ? '' : 'none';
+      document.getElementById('quizSection').style.display = mode === 'quiz' ? '' : 'none';
+      if (mode === 'flash') { buildDeck(true); }
+      else { newQuiz(false); }
+    }
+
+    /* ── 탭 전환 ── */
+    function setTab(tab) {
+      document.querySelectorAll('.tab').forEach(t => {
+        const on = t.dataset.tab === tab;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.getElementById('panelChart').classList.toggle('active', tab === 'chart');
+      document.getElementById('panelSpeak').classList.toggle('active', tab === 'speak');
+      document.getElementById('panelPractice').classList.toggle('active', tab === 'practice');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tab === 'practice') {
+        if (practiceMode === 'flash') buildDeck(true); else newQuiz(false);
+      }
+    }
+
+    /* ── 초기화 & 이벤트 ── */
+    function init() {
+      loadState();
+      renderProgress();
+      renderGrid();
+      renderSpeaking();
+
+      // 탭
+      document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setTab(t.dataset.tab)));
+
+      // 글자표 클릭
+      document.getElementById('kanaGrid').addEventListener('click', (e) => {
+        const cell = e.target.closest('.cell');
+        if (cell) openDetail(Number(cell.dataset.idx));
+      });
+
+      // 상세 바텀시트
+      document.getElementById('detailClose').addEventListener('click', closeDetail);
+      document.getElementById('detailPrev').addEventListener('click', () => stepDetail(-1));
+      document.getElementById('detailNext').addEventListener('click', () => stepDetail(1));
+      document.getElementById('detailOverlay').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeDetail();
+      });
+      document.getElementById('detailBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn || detailIdx === null) return;
+        if (btn.dataset.action === 'detail-listen') {
+          const k = KANA[detailIdx];
+          speak(k.h + ' ' + k.k);
+        }
+        if (btn.dataset.action === 'detail-learned') {
+          toggleLearned(detailIdx);
+          const k = KANA[detailIdx];
+          toast(isLearned(detailIdx) ? `${k.h} ${k.k} 외웠어요! ✓` : `${k.h} ${k.k} 외움 표시를 풀었어요.`);
+        }
+      });
+
+      // 말하기 표현
+      document.getElementById('speakBody').addEventListener('click', handleSpeakAction);
+      document.getElementById('speakForm').addEventListener('submit', submitForm);
+      document.getElementById('formClose').addEventListener('click', closeForm);
+      document.getElementById('formCancel').addEventListener('click', closeForm);
+      document.getElementById('formOverlay').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeForm();
+      });
+
+      // 연습 카드: 모드/옵션
+      document.getElementById('practiceModeSeg').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-mode]');
+        if (b) setPracticeMode(b.dataset.mode);
+      });
+      document.getElementById('faceSeg').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-face]');
+        if (!b) return;
+        faceMode = b.dataset.face;
+        document.querySelectorAll('#faceSeg button').forEach(x => x.classList.toggle('active', x === b));
+        flipped = false;
+        renderFlash();
+      });
+      document.getElementById('scopeSeg').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-scope]');
+        if (b) setScope(b.dataset.scope);
+      });
+      document.getElementById('shuffleBtn').addEventListener('click', () => {
+        shuffled = !shuffled;
+        document.getElementById('shuffleBtn').textContent = shuffled ? '🔀 원래 순서' : '🔀 섞기';
+        buildDeck(true);
+        if (deck.length) toast(shuffled ? '카드를 섞었어요!' : '오십음도 순서로 돌아왔어요.');
+      });
+
+      // ESC 닫기
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (document.getElementById('formOverlay').classList.contains('open')) closeForm();
+          else if (document.getElementById('detailOverlay').classList.contains('open')) closeDetail();
+        }
+      });
+
+      // 발음 목록 미리 불러오기
+      if ('speechSynthesis' in window && window.speechSynthesis.getVoices) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.addEventListener && window.speechSynthesis.addEventListener('voiceschanged', () => {});
+      }
+
+      // 서비스 워커
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
