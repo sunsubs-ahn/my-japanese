@@ -86,7 +86,7 @@
     .app-shell {
       max-width: 560px;
       margin: 0 auto;
-      padding: 16px 14px calc(32px + env(safe-area-inset-bottom));
+      padding: 16px 10px calc(32px + env(safe-area-inset-bottom));
     }
 
     /* ── 헤더 ── */
@@ -216,7 +216,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 15px 13px;
+      padding: 15px 10px;
       box-shadow: var(--shadow);
     }
 
@@ -225,16 +225,16 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 8px;
-      padding: 0 3px 10px;
+      gap: 6px;
+      padding: 0 4px 10px;
     }
-    .grid-head h2 { margin: 0; font-size: 21px; font-weight: 700; }
-    .grid-head .cnt { font-size: 16px; color: var(--sage-ink); white-space: nowrap; }
+    .grid-head h2 { margin: 0; font-size: 19px; font-weight: 700; white-space: nowrap; }
+    .grid-head .cnt { font-size: 15.5px; color: var(--sage-ink); white-space: nowrap; }
 
     .kana-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 7px;
+      gap: 5px;
     }
     .cell {
       position: relative;
@@ -242,8 +242,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 82px;
-      padding: 7px 1px 6px;
+      min-height: 78px;
+      padding: 6px 0 5px;
       border-radius: 15px;
       background: var(--surface-soft);
       border: 1.5px solid transparent;
@@ -254,9 +254,9 @@
       display: flex;
       align-items: baseline;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       line-height: 1.1;
-      font-size: clamp(20px, 6.9vw, 31px);
+      font-size: clamp(20px, 6.5vw, 31px);
     }
     .cell .pair span { font-family: var(--kana-font) !important; font-weight: 500; }
     .cell .pair .h { color: var(--ink); }
@@ -574,6 +574,7 @@
     .opt-row { display: flex; align-items: center; gap: 8px; }
     .opt-row .opt-label { font-size: 15px; color: var(--ink-muted); width: 62px; flex: none; }
     .opt-row .seg { flex: 1; }
+    .opt-row .seg button { font-size: 15.5px; padding: 10px 1px; white-space: nowrap; }
     .opt-row .btn-shuffle { flex: none; }
 
     .flash-wrap { margin-top: 4px; }
@@ -761,7 +762,7 @@
     <!-- ① 글자표 -->
     <section class="panel active card" id="panelChart" role="tabpanel">
       <div class="grid-head">
-        <h2>히라가나 · 가타카나 짝꿍 46자</h2>
+        <h2>히라가나 · 가타카나 짝꿍</h2>
         <span class="cnt" id="chartCount">0 / 46 외움</span>
       </div>
       <div class="kana-grid" id="kanaGrid"></div>
@@ -799,9 +800,9 @@
             <span class="opt-label">범위</span>
             <div class="seg cols-2" id="scopeSeg">
               <button class="active" data-scope="all">전체 46자</button>
-              <button data-scope="unlearned">안 외운 글자만</button>
+              <button data-scope="unlearned">안 외운 글자</button>
             </div>
-            <button class="btn btn-soft btn-sm btn-shuffle" id="shuffleBtn" type="button">🔀 섞기</button>
+            <button class="btn btn-soft btn-sm btn-shuffle" id="shuffleBtn" type="button">섞기</button>
           </div>
         </div>
         <div class="flash-wrap" id="flashArea"></div>
@@ -822,7 +823,7 @@
   <div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
     <div class="sheet" id="detailSheet">
       <div class="sheet-bar">
-        <span class="title">글자 자세히 보기</span>
+        <span class="title" id="detailTitle">글자 자세히 보기</span>
         <div class="sheet-tools">
           <button class="icon-btn" id="detailPrev" type="button" aria-label="이전 글자">‹</button>
           <button class="icon-btn" id="detailNext" type="button" aria-label="다음 글자">›</button>
@@ -1154,7 +1155,7 @@
           <div class="empty-card">
             <div class="emoji">💬</div>
             <h3>아직 등록한 말하기 표현이 없어요</h3>
-            <p>나중에 배우고 싶은 일본어 표현을 직접 적어 두면<br />발음 듣기와 ‘외웠어요’로 차근차근 외울 수 있어요.</p>
+            <p>나중에 배우고 싶은 일본어 표현을 직접 적어 두면 발음 듣기와 ‘외웠어요’로 차근차근 외울 수 있어요.</p>
             <button type="button" class="btn btn-lav" data-action="sp-add">＋ 표현 직접 추가</button>
           </div>`;
         return;
@@ -1340,7 +1341,7 @@
 
       area.innerHTML = `
         <div class="flash-meta">
-          <span>${shuffled ? '🔀 섞은 순서' : '오십음도 순서'}</span>
+          <span>${shuffled ? '섞은 순서' : '오십음도 순서'}</span>
           <span class="pos">${deckPos + 1} / ${deck.length}</span>
         </div>
         ${cardHtml}
@@ -1532,7 +1533,7 @@
       });
       document.getElementById('shuffleBtn').addEventListener('click', () => {
         shuffled = !shuffled;
-        document.getElementById('shuffleBtn').textContent = shuffled ? '🔀 원래 순서' : '🔀 섞기';
+        document.getElementById('shuffleBtn').textContent = shuffled ? '원래 순서' : '섞기';
         buildDeck(true);
         if (deck.length) toast(shuffled ? '카드를 섞었어요!' : '오십음도 순서로 돌아왔어요.');
       });
