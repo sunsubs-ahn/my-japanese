@@ -1,5 +1,5 @@
 /* 나의 일본어 첫걸음 — 서비스 워커 (버전 관리 · 네트워크 우선 / 캐시 폴백) */
-const CACHE_NAME = 'my-japanese-v2';
+const CACHE_NAME = 'my-japanese-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
